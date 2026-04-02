@@ -1,0 +1,451 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  background: var(--vscode-sideBar-background);
+  padding: 8px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#doc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.85em;
+  color: var(--vscode-descriptionForeground);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--vscode-widget-border, #333);
+  margin-bottom: 4px;
+}
+
+#doc-filename {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+#model-selector {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+#model-selector select {
+  background: var(--vscode-dropdown-background);
+  color: var(--vscode-dropdown-foreground);
+  border: 1px solid var(--vscode-dropdown-border, var(--vscode-widget-border, #333));
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 0.85em;
+  font-family: var(--vscode-font-family);
+  cursor: pointer;
+}
+
+#model-selector select:focus {
+  outline: 1px solid var(--vscode-focusBorder);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Section Labels */
+.section-label {
+  font-size: 0.8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vscode-sideBarSectionHeader-foreground, var(--vscode-foreground));
+  padding: 8px 0 4px;
+  margin-top: 4px;
+}
+
+/* General Chat */
+#general-chat {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+#general-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Messages */
+.message {
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.message.user {
+  background: var(--vscode-inputValidation-infoBackground, rgba(0, 122, 204, 0.1));
+  align-self: flex-end;
+  max-width: 90%;
+}
+
+.message.assistant {
+  background: var(--vscode-textBlockQuote-background, rgba(255, 255, 255, 0.05));
+  align-self: stretch;
+}
+
+.message.error {
+  background: var(--vscode-inputValidation-errorBackground, rgba(255, 0, 0, 0.1));
+  border: 1px solid var(--vscode-inputValidation-errorBorder, rgba(255, 0, 0, 0.3));
+  color: var(--vscode-errorForeground);
+  align-self: stretch;
+  max-width: 100%;
+  font-size: 0.85em;
+}
+
+.message.streaming {
+  opacity: 0.7;
+  border-left: 2px solid var(--vscode-progressBar-background, #0078d4);
+}
+
+/* Input Area */
+.input-area {
+  display: flex;
+  gap: 4px;
+}
+
+.input-area textarea {
+  flex: 1;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, #333);
+  border-radius: 3px;
+  padding: 4px 6px;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  resize: vertical;
+  min-height: 28px;
+  max-height: 120px;
+}
+
+.input-area textarea:focus {
+  outline: 1px solid var(--vscode-focusBorder);
+}
+
+.send-btn {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  border-radius: 3px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 0.85em;
+  align-self: flex-end;
+}
+
+.send-btn:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+/* Edit Blocks */
+.edit-block {
+  border: 1px solid var(--vscode-widget-border, #333);
+  border-radius: 4px;
+  margin: 6px 0;
+  overflow: hidden;
+}
+
+.edit-block-header {
+  background: var(--vscode-sideBarSectionHeader-background);
+  padding: 4px 8px;
+  font-size: 0.8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vscode-descriptionForeground);
+}
+
+.edit-block-content {
+  overflow-y: auto;
+}
+
+.edit-block-content pre {
+  margin: 0;
+  padding: 8px;
+  font-family: var(--vscode-editor-font-family);
+  font-size: var(--vscode-editor-font-size, 0.9em);
+  white-space: pre;
+  overflow-x: auto;
+  background: var(--vscode-editor-background);
+}
+
+.edit-block-content code {
+  font-family: inherit;
+}
+
+.edit-textarea {
+  display: block;
+  width: 100%;
+  background: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+  border: none;
+  padding: 8px;
+  font-family: var(--vscode-editor-font-family);
+  font-size: var(--vscode-editor-font-size, 0.9em);
+  white-space: pre;
+  overflow-x: auto;
+  resize: vertical;
+  min-height: 60px;
+  outline: none;
+}
+
+.edit-textarea:focus {
+  outline: 1px solid var(--vscode-focusBorder);
+}
+
+/* Edit section labels (Find / Replace) */
+.edit-section-label {
+  padding: 3px 8px;
+  font-size: 0.75em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vscode-descriptionForeground);
+  background: var(--vscode-sideBarSectionHeader-background);
+  border-top: 1px solid var(--vscode-widget-border, #333);
+}
+
+.edit-search-section pre {
+  margin: 0;
+  padding: 8px;
+  font-family: var(--vscode-editor-font-family);
+  font-size: var(--vscode-editor-font-size, 0.9em);
+  white-space: pre;
+  overflow-x: auto;
+  background: var(--vscode-editor-background);
+  opacity: 0.7;
+}
+
+.edit-replace-section pre {
+  margin: 0;
+  padding: 8px;
+  font-family: var(--vscode-editor-font-family);
+  font-size: var(--vscode-editor-font-size, 0.9em);
+  white-space: pre;
+  overflow-x: auto;
+  background: var(--vscode-editor-background);
+}
+
+/* Button row: Apply + Refine side by side */
+.edit-button-row {
+  display: flex;
+}
+
+.apply-btn {
+  display: block;
+  flex: 1;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.apply-btn:hover:not(:disabled) {
+  background: var(--vscode-button-hoverBackground);
+}
+
+.apply-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.refine-btn {
+  display: block;
+  flex: 1;
+  background: var(--vscode-button-secondaryBackground, var(--vscode-button-background));
+  color: var(--vscode-button-secondaryForeground, var(--vscode-button-foreground));
+  border: none;
+  border-left: 1px solid var(--vscode-widget-border, #333);
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.refine-btn:hover:not(:disabled) {
+  background: var(--vscode-button-secondaryHoverBackground, var(--vscode-button-hoverBackground));
+}
+
+.refine-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.apply-all-btn {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.apply-all-btn:hover:not(:disabled) {
+  background: var(--vscode-button-hoverBackground);
+}
+
+.apply-all-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.applied-badge {
+  display: block;
+  text-align: center;
+  padding: 4px 8px;
+  font-size: 0.8em;
+  color: var(--vscode-testing-iconPassed, #73c991);
+  background: var(--vscode-editor-background);
+}
+
+.edit-block.applied {
+  border-color: var(--vscode-testing-iconPassed, #73c991);
+  opacity: 0.8;
+}
+
+.prose-segment {
+  margin: 4px 0;
+}
+
+/* Pending Comments Section */
+.comments-section {
+  border-top: 1px solid var(--vscode-widget-border, #333);
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+
+#pending-comments {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.comment-item {
+  background: var(--vscode-editor-background);
+  border: 1px solid var(--vscode-widget-border, var(--vscode-editorWidget-border, #333));
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+.comment-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.anchor-preview {
+  font-size: 0.85em;
+  color: var(--vscode-textLink-foreground);
+  cursor: pointer;
+}
+
+.anchor-preview:hover {
+  text-decoration: underline;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--vscode-foreground);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 4px;
+  opacity: 0.6;
+}
+
+.remove-btn:hover {
+  opacity: 1;
+  color: var(--vscode-errorForeground);
+}
+
+.comment-selected-text {
+  background: rgba(255, 213, 79, 0.1);
+  border-left: 3px solid rgba(255, 213, 79, 0.6);
+  padding: 4px 8px;
+  margin-bottom: 4px;
+  font-family: var(--vscode-editor-font-family);
+  font-size: 0.85em;
+  white-space: pre-wrap;
+  max-height: 60px;
+  overflow-y: auto;
+}
+
+.comment-text {
+  display: block;
+  width: 100%;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, #333);
+  border-radius: 3px;
+  padding: 4px 6px;
+  font-family: var(--vscode-font-family);
+  font-size: 0.85em;
+  resize: none;
+  min-height: 24px;
+}
+
+.comment-text:focus {
+  outline: 1px solid var(--vscode-focusBorder);
+}
+
+.submit-btn {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  background: var(--vscode-button-secondaryBackground, var(--vscode-button-background));
+  color: var(--vscode-button-secondaryForeground, var(--vscode-button-foreground));
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 3px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: var(--vscode-button-secondaryHoverBackground, var(--vscode-button-hoverBackground));
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

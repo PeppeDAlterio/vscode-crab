@@ -1,0 +1,15 @@
+.vscode/**
+.claude/**
+src/**/*.ts
+!src/webview/**
+tsconfig.json
+vitest.config.ts
+node_modules/**
+out/**/*.js.map
+out/__tests__/**
+.gitignore
+*.vsix
+src/__tests__/**
+TESTING_PLAN.md
+CLAUDE.md
+CHANGELOG.md
