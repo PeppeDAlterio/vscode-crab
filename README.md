@@ -16,6 +16,12 @@
 
 ---
 
+Crab is a VS Code extension that brings a **review-style editing workflow** to Markdown. Instead of switching between your document and an AI chatbox, you highlight passages directly in the editor, attach short instructions as comments, and submit them all at once. Claude reads every annotation in context and returns precise, scoped edits you can inspect and apply individually — giving you the speed of AI assistance with the control of a human-in-the-loop review.
+
+Crab runs on top of the **Claude Code CLI** — if you already have a Claude Code subscription, there is nothing extra to pay. No additional API keys, no separate billing.
+
+---
+
 ## Why Crab?
 
 - **Comment-driven editing** — Annotate your document in context, like a code review. No copy-pasting into a chatbox. Claude addresses every comment in a single pass.
